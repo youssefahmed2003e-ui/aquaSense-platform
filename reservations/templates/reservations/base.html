@@ -837,11 +837,12 @@
                             <li class="flex items-start gap-3">
                                 <span
                                     class="material-symbols-outlined text-primary text-xl flex-shrink-0">location_on</span>
-                                <span>123 Ocean Drive, Atlantis, Ocean City 90210</span>
+                                <span>Aqaba, Jordan – South Beach Area</span>
                             </li>
                             <li class="flex items-start gap-3">
                                 <span class="material-symbols-outlined text-primary text-xl flex-shrink-0">call</span>
-                                <span>+1 (123) 456-7890</span>
+                                <span>+962 7X XXX XXXX 
+                                    Sun–Thu from 9am to 6pm</span>
                             </li>
                             <li class="flex items-start gap-3">
                                 <span class="material-symbols-outlined text-primary text-xl flex-shrink-0">mail</span>
@@ -928,6 +929,21 @@
         </div>
     </div>
     <script>
+        // Authentication Context - Make user authentication status available globally
+        const AquaSenseAuth = {
+            isAuthenticated: {% if user.is_authenticated %}true{% else %}false{% endif %},
+            username: "{{ user.username|escapejs }}",
+            // Helper function to protect links/buttons that require authentication
+            requireLogin: function(targetUrl) {
+                if (!this.isAuthenticated) {
+                    // Redirect to login with next parameter
+                    window.location.href = '/login/?next=' + encodeURIComponent(targetUrl);
+                    return false;
+                }
+                return true;
+            }
+        };
+
         // Scroll Reveal Animations
         const observerOptions = {
             threshold: 0.1,

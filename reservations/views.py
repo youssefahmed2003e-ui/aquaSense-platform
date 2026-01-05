@@ -134,7 +134,7 @@ def dashboard(request):
 def login_view(request):
     """
     Handles user login.
-    Redirects Admins to /admin/ and regular users to /home/.
+    Redirects Admins to /admin/ and regular users to their intended destination or /home/.
     """
     if request.method == 'POST':
         form = AuthenticationForm(data=request.POST)
@@ -144,10 +144,20 @@ def login_view(request):
             # Admin Security Redirect
             if user.is_staff or user.is_superuser:
                 return redirect('/admin/')
+            # Redirect to 'next' parameter if present, otherwise home
+            next_url = request.POST.get('next') or request.GET.get('next')
+            if next_url:
+                return redirect(next_url)
             return redirect('home')
     else:
         form = AuthenticationForm()
-    return render(request, 'reservations/login.html', {'form': form})
+    
+    # Get the 'next' parameter to pass to template
+    next_url = request.GET.get('next', '')
+    return render(request, 'reservations/login.html', {
+        'form': form,
+        'next': next_url
+    })
 
 def signup(request):
     """Handles user registration."""

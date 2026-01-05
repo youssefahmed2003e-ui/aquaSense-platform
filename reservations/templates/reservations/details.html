@@ -88,10 +88,22 @@
               <span class="text-gray-800 dark:text-gray-300">Marine Bay</span>
             </div>
           </div>
-          <a href="{% url 'book_course' course.id %}"
+          <a href="{% url 'book_course' course.id %}" 
+            onclick="return checkAuthBeforeBooking(event, '{% url 'book_course' course.id %}')"
             class="mt-8 flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary hover:bg-primary/90 text-white text-base font-bold leading-normal tracking-[0.015em]">
             <span class="truncate">Book Now</span>
           </a>
+          <script>
+            function checkAuthBeforeBooking(event, bookUrl) {
+              // Check if AquaSenseAuth exists and user is not authenticated
+              if (typeof AquaSenseAuth !== 'undefined' && !AquaSenseAuth.isAuthenticated) {
+                event.preventDefault();
+                AquaSenseAuth.requireLogin(bookUrl);
+                return false;
+              }
+              return true;
+            }
+          </script>
         </div>
       </div>
     </div>
